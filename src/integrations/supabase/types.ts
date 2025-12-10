@@ -14,7 +14,141 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      investors: {
+        Row: {
+          bio: string
+          company: string
+          created_at: string
+          email: string
+          id: string
+          investment_focus: string[]
+          is_verified: boolean
+          location: string
+          max_investment: number
+          min_investment: number
+          name: string
+          portfolio: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio: string
+          company: string
+          created_at?: string
+          email: string
+          id?: string
+          investment_focus?: string[]
+          is_verified?: boolean
+          location: string
+          max_investment?: number
+          min_investment?: number
+          name: string
+          portfolio?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          investment_focus?: string[]
+          is_verified?: boolean
+          location?: string
+          max_investment?: number
+          min_investment?: number
+          name?: string
+          portfolio?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          user_id: string
+          user_type: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          user_id: string
+          user_type?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          user_id?: string
+          user_type?: string
+        }
+        Relationships: []
+      }
+      startups: {
+        Row: {
+          certified_by: string | null
+          created_at: string
+          description: string
+          founded_year: number
+          founder_email: string
+          founder_name: string
+          funding_goal: number
+          id: string
+          industry: string
+          is_certified: boolean
+          location: string
+          name: string
+          stage: string
+          team_size: number
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          certified_by?: string | null
+          created_at?: string
+          description: string
+          founded_year: number
+          founder_email: string
+          founder_name: string
+          funding_goal?: number
+          id?: string
+          industry: string
+          is_certified?: boolean
+          location: string
+          name: string
+          stage: string
+          team_size?: number
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          certified_by?: string | null
+          created_at?: string
+          description?: string
+          founded_year?: number
+          founder_email?: string
+          founder_name?: string
+          funding_goal?: number
+          id?: string
+          industry?: string
+          is_certified?: boolean
+          location?: string
+          name?: string
+          stage?: string
+          team_size?: number
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
