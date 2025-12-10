@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Rocket, Users, User, PlusCircle, Building2 } from "lucide-react";
@@ -10,11 +11,11 @@ const navLinks = [
   { to: "/profile", label: "Profile", icon: User },
 ];
 
-export function Navbar() {
+export const Navbar = forwardRef<HTMLElement>((_, ref) => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+    <nav ref={ref} className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
@@ -57,4 +58,6 @@ export function Navbar() {
       </div>
     </nav>
   );
-}
+});
+
+Navbar.displayName = "Navbar";
