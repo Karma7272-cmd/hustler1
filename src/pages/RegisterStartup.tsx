@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,9 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { useUpdateProfile } from "@/hooks/useProfile";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   Rocket, 
   Building2, 
@@ -49,6 +53,9 @@ const stages = [
 
 export default function RegisterStartup() {
   const { toast } = useToast();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const updateProfile = useUpdateProfile();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -64,24 +71,69 @@ export default function RegisterStartup() {
     teamSize: "",
   });
 
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate("/auth");
+    }
+  }, [user, loading, navigate]);
+
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+    
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const { error } = await supabase.from("startups").insert({
+        user_id: user.id,
+        name: formData.name,
+        description: formData.description,
+        industry: formData.industry,
+        stage: formData.stage,
+        funding_goal: Number(formData.fundingGoal),
+        founded_year: Number(formData.foundedYear),
+        location: formData.location,
+        website: formData.website || null,
+        founder_name: formData.founderName,
+        founder_email: formData.founderEmail,
+        team_size: Number(formData.teamSize),
+      });
 
-    toast({
-      title: "Registration Submitted!",
-      description: "Your startup has been registered successfully. You'll receive a confirmation email shortly.",
-    });
+      if (error) throw error;
 
-    setIsSubmitting(false);
+      // Update profile to startup type
+      await updateProfile.mutateAsync({ userId: user.id, userType: "startup" });
+
+      toast({
+        title: "Registration Submitted!",
+        description: "Your startup has been registered successfully.",
+      });
+
+      navigate("/profile");
+    } catch (error: any) {
+      toast({
+        title: "Registration Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  if (loading) {
+    return (
+      <Layout>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="animate-pulse text-muted-foreground">Loading...</div>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

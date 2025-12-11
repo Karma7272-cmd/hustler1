@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
-import { mockInvestors } from "@/data/mockData";
+import { useInvestors } from "@/hooks/useInvestors";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,7 @@ import {
   CheckCircle2,
   Mail,
   Building2,
-  TrendingUp
+  Loader2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -44,15 +44,17 @@ function formatCurrency(amount: number): string {
 export default function Investors() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFocus, setSelectedFocus] = useState("all");
+  
+  const { data: investors = [], isLoading } = useInvestors();
 
-  const filteredInvestors = mockInvestors.filter((investor) => {
+  const filteredInvestors = investors.filter((investor) => {
     const matchesSearch = 
       investor.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       investor.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
       investor.bio.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesFocus = 
       selectedFocus === "all" || 
-      investor.investmentFocus.includes(selectedFocus);
+      investor.investment_focus.includes(selectedFocus);
     return matchesSearch && matchesFocus;
   });
 
@@ -97,108 +99,117 @@ export default function Investors() {
 
           {/* Results Count */}
           <div className="mb-6 text-muted-foreground">
-            Showing {filteredInvestors.length} investor{filteredInvestors.length !== 1 ? "s" : ""}
+            {isLoading ? "Loading..." : `Showing ${filteredInvestors.length} investor${filteredInvestors.length !== 1 ? "s" : ""}`}
           </div>
+
+          {/* Loading State */}
+          {isLoading && (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          )}
 
           {/* Investors Grid */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {filteredInvestors.map((investor, index) => (
-              <div
-                key={investor.id}
-                className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in"
-                style={{ animationDelay: `${index * 0.05}s` }}
-              >
-                {/* Header */}
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <span className="font-display text-2xl font-bold text-primary">
-                      {investor.name.charAt(0)}
-                    </span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-display font-semibold text-xl flex items-center gap-2">
-                      {investor.name}
-                      {investor.isVerified && (
-                        <CheckCircle2 className="h-5 w-5 text-primary" />
-                      )}
-                    </h3>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Building2 className="h-4 w-4" />
-                      {investor.company}
+          {!isLoading && (
+            <div className="grid md:grid-cols-2 gap-6">
+              {filteredInvestors.map((investor, index) => (
+                <div
+                  key={investor.id}
+                  className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in"
+                  style={{ animationDelay: `${index * 0.05}s` }}
+                >
+                  {/* Header */}
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                      <span className="font-display text-2xl font-bold text-primary">
+                        {investor.name.charAt(0)}
+                      </span>
                     </div>
-                  </div>
-                </div>
-
-                {/* Bio */}
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                  {investor.bio}
-                </p>
-
-                {/* Investment Focus */}
-                <div className="mb-4">
-                  <div className="text-xs text-muted-foreground mb-2">Investment Focus</div>
-                  <div className="flex flex-wrap gap-2">
-                    {investor.investmentFocus.map((focus) => (
-                      <Badge key={focus} variant="outline" className="capitalize text-xs">
-                        {focus.replace("-", "/")}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Meta Info */}
-                <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="h-4 w-4" />
-                    {investor.location}
-                  </div>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Briefcase className="h-4 w-4" />
-                    {investor.portfolio.length} investments
-                  </div>
-                </div>
-
-                {/* Investment Range */}
-                <div className="pt-4 border-t border-border/50">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="text-xs text-muted-foreground">Investment Range</div>
-                      <div className="font-display font-semibold">
-                        <span className="text-primary">{formatCurrency(investor.minInvestment)}</span>
-                        <span className="text-muted-foreground mx-2">–</span>
-                        <span className="text-primary">{formatCurrency(investor.maxInvestment)}</span>
+                    <div className="flex-1">
+                      <h3 className="font-display font-semibold text-xl flex items-center gap-2">
+                        {investor.name}
+                        {investor.is_verified && (
+                          <CheckCircle2 className="h-5 w-5 text-primary" />
+                        )}
+                      </h3>
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                        <Building2 className="h-4 w-4" />
+                        {investor.company}
                       </div>
                     </div>
-                    <Button variant="outline" size="sm" className="gap-2">
-                      <Mail className="h-4 w-4" />
-                      Contact
-                    </Button>
                   </div>
-                </div>
 
-                {/* Portfolio Preview */}
-                {investor.portfolio.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-border/50">
-                    <div className="text-xs text-muted-foreground mb-2">Portfolio Companies</div>
+                  {/* Bio */}
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                    {investor.bio}
+                  </p>
+
+                  {/* Investment Focus */}
+                  <div className="mb-4">
+                    <div className="text-xs text-muted-foreground mb-2">Investment Focus</div>
                     <div className="flex flex-wrap gap-2">
-                      {investor.portfolio.slice(0, 3).map((company) => (
-                        <Badge key={company} className="bg-secondary text-secondary-foreground text-xs">
-                          {company}
+                      {investor.investment_focus.map((focus) => (
+                        <Badge key={focus} variant="outline" className="capitalize text-xs">
+                          {focus.replace("-", "/")}
                         </Badge>
                       ))}
-                      {investor.portfolio.length > 3 && (
-                        <Badge variant="outline" className="text-xs">
-                          +{investor.portfolio.length - 3} more
-                        </Badge>
-                      )}
                     </div>
                   </div>
-                )}
-              </div>
-            ))}
-          </div>
 
-          {filteredInvestors.length === 0 && (
+                  {/* Meta Info */}
+                  <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <MapPin className="h-4 w-4" />
+                      {investor.location}
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Briefcase className="h-4 w-4" />
+                      {investor.portfolio.length} investments
+                    </div>
+                  </div>
+
+                  {/* Investment Range */}
+                  <div className="pt-4 border-t border-border/50">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-xs text-muted-foreground">Investment Range</div>
+                        <div className="font-display font-semibold">
+                          <span className="text-primary">{formatCurrency(Number(investor.min_investment))}</span>
+                          <span className="text-muted-foreground mx-2">–</span>
+                          <span className="text-primary">{formatCurrency(Number(investor.max_investment))}</span>
+                        </div>
+                      </div>
+                      <Button variant="outline" size="sm" className="gap-2">
+                        <Mail className="h-4 w-4" />
+                        Contact
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Portfolio Preview */}
+                  {investor.portfolio.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-border/50">
+                      <div className="text-xs text-muted-foreground mb-2">Portfolio Companies</div>
+                      <div className="flex flex-wrap gap-2">
+                        {investor.portfolio.slice(0, 3).map((company) => (
+                          <Badge key={company} className="bg-secondary text-secondary-foreground text-xs">
+                            {company}
+                          </Badge>
+                        ))}
+                        {investor.portfolio.length > 3 && (
+                          <Badge variant="outline" className="text-xs">
+                            +{investor.portfolio.length - 3} more
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!isLoading && filteredInvestors.length === 0 && (
             <div className="text-center py-12">
               <p className="text-muted-foreground">No investors found matching your criteria.</p>
             </div>
