@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { useStartups } from "@/hooks/useStartups";
 import { Badge } from "@/components/ui/badge";
@@ -65,6 +66,7 @@ export default function Startups() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIndustry, setSelectedIndustry] = useState("all");
   const [selectedStage, setSelectedStage] = useState("all");
+  const navigate = useNavigate();
   
   const { data: startups = [], isLoading } = useStartups();
 
@@ -146,8 +148,9 @@ export default function Startups() {
               {filteredStartups.map((startup, index) => (
                 <div
                   key={startup.id}
-                  className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in"
+                  className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in cursor-pointer"
                   style={{ animationDelay: `${index * 0.05}s` }}
+                  onClick={() => navigate(`/startups/${startup.id}`)}
                 >
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">

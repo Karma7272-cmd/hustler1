@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Startups from "./pages/Startups";
+import StartupDetail from "./pages/StartupDetail";
 import Investors from "./pages/Investors";
 import RegisterStartup from "./pages/RegisterStartup";
 import RegisterInvestor from "./pages/RegisterInvestor";
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/startups" element={<Startups />} />
+            <Route path="/startups/:id" element={<StartupDetail />} />
             <Route path="/investors" element={<Investors />} />
             <Route path="/register-startup" element={<RegisterStartup />} />
             <Route path="/register-investor" element={<RegisterInvestor />} />
