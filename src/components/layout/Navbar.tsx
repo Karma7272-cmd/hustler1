@@ -1,18 +1,19 @@
 import { forwardRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Rocket, Users, User, PlusCircle, Building2 } from "lucide-react";
+import { Rocket, Users, User, PlusCircle, Building2, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { to: "/startups", label: "Startups", icon: Rocket },
   { to: "/investors", label: "Investors", icon: Users },
   { to: "/register-startup", label: "Register", icon: PlusCircle },
-  { to: "/profile", label: "Profile", icon: User },
 ];
 
 export const Navbar = forwardRef<HTMLElement>((_, ref) => {
   const location = useLocation();
+  const { user, loading } = useAuth();
 
   return (
     <nav ref={ref} className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
@@ -45,14 +46,40 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
                 </Link>
               );
             })}
+            {user && (
+              <Link to="/profile">
+                <Button
+                  variant="ghost"
+                  className={cn(
+                    "gap-2 transition-all",
+                    location.pathname === "/profile" && "bg-secondary text-foreground"
+                  )}
+                >
+                  <User className="h-4 w-4" />
+                  Profile
+                </Button>
+              </Link>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
-            <Link to="/register-startup">
-              <Button variant="default" className="hidden sm:flex">
-                Get Certified
-              </Button>
-            </Link>
+            {!loading && (
+              user ? (
+                <Link to="/profile">
+                  <Button variant="default" className="hidden sm:flex gap-2">
+                    <User className="h-4 w-4" />
+                    My Account
+                  </Button>
+                </Link>
+              ) : (
+                <Link to="/auth">
+                  <Button variant="default" className="hidden sm:flex gap-2">
+                    <LogIn className="h-4 w-4" />
+                    Sign In
+                  </Button>
+                </Link>
+              )
+            )}
           </div>
         </div>
       </div>

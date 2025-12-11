@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,6 +7,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { useUpdateProfile } from "@/hooks/useProfile";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   TrendingUp, 
   Building2, 
@@ -31,6 +35,9 @@ const investmentFocuses = [
 
 export default function RegisterInvestor() {
   const { toast } = useToast();
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const updateProfile = useUpdateProfile();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedFocuses, setSelectedFocuses] = useState<string[]>([]);
   const [formData, setFormData] = useState({
@@ -43,6 +50,12 @@ export default function RegisterInvestor() {
     bio: "",
     portfolio: "",
   });
+
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate("/auth");
+    }
+  }, [user, loading, navigate]);
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -58,18 +71,59 @@ export default function RegisterInvestor() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) return;
+    
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const portfolioArray = formData.portfolio
+        ? formData.portfolio.split(",").map((p) => p.trim()).filter(Boolean)
+        : [];
 
-    toast({
-      title: "Registration Submitted!",
-      description: "Your investor profile has been created. You'll be notified once verified.",
-    });
+      const { error } = await supabase.from("investors").insert({
+        user_id: user.id,
+        name: formData.name,
+        email: formData.email,
+        company: formData.company,
+        location: formData.location,
+        min_investment: Number(formData.minInvestment),
+        max_investment: Number(formData.maxInvestment),
+        bio: formData.bio,
+        investment_focus: selectedFocuses,
+        portfolio: portfolioArray,
+      });
 
-    setIsSubmitting(false);
+      if (error) throw error;
+
+      // Update profile to investor type
+      await updateProfile.mutateAsync({ userId: user.id, userType: "investor" });
+
+      toast({
+        title: "Registration Submitted!",
+        description: "Your investor profile has been created.",
+      });
+
+      navigate("/profile");
+    } catch (error: any) {
+      toast({
+        title: "Registration Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  if (loading) {
+    return (
+      <Layout>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="animate-pulse text-muted-foreground">Loading...</div>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>
