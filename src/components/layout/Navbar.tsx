@@ -2,13 +2,15 @@ import { forwardRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Rocket, Users, User, PlusCircle, Building2, LogIn, Menu } from "lucide-react";
+import { Rocket, Users, User, PlusCircle, Building2, LogIn, Menu, FileText, DollarSign } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { to: "/startups", label: "Startups", icon: Rocket },
   { to: "/investors", label: "Investors", icon: Users },
+  { to: "/posts", label: "Posts", icon: FileText },
+  { to: "/pricing", label: "Pricing", icon: DollarSign },
   { to: "/register-startup", label: "Register", icon: PlusCircle },
 ];
 
