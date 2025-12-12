@@ -65,6 +65,88 @@ export type Database = {
         }
         Relationships: []
       }
+      post_votes: {
+        Row: {
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+          vote_type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+          vote_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+          vote_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_votes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          content: string
+          created_at: string
+          downvotes: number
+          id: string
+          image_url: string | null
+          startup_id: string | null
+          title: string
+          updated_at: string
+          upvotes: number
+          user_id: string
+          website_url: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          downvotes?: number
+          id?: string
+          image_url?: string | null
+          startup_id?: string | null
+          title: string
+          updated_at?: string
+          upvotes?: number
+          user_id: string
+          website_url?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          downvotes?: number
+          id?: string
+          image_url?: string | null
+          startup_id?: string | null
+          title?: string
+          updated_at?: string
+          upvotes?: number
+          user_id?: string
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_startup_id_fkey"
+            columns: ["startup_id"]
+            isOneToOne: false
+            referencedRelation: "startups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -89,11 +171,88 @@ export type Database = {
         }
         Relationships: []
       }
+      startup_subscriptions: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          is_active: boolean
+          plan_type: string
+          price: number
+          starts_at: string
+          startup_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ends_at: string
+          id?: string
+          is_active?: boolean
+          plan_type: string
+          price: number
+          starts_at?: string
+          startup_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          is_active?: boolean
+          plan_type?: string
+          price?: number
+          starts_at?: string
+          startup_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "startup_subscriptions_startup_id_fkey"
+            columns: ["startup_id"]
+            isOneToOne: false
+            referencedRelation: "startups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      startup_votes: {
+        Row: {
+          created_at: string
+          id: string
+          startup_id: string
+          user_id: string
+          vote_type: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          startup_id: string
+          user_id: string
+          vote_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          startup_id?: string
+          user_id?: string
+          vote_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "startup_votes_startup_id_fkey"
+            columns: ["startup_id"]
+            isOneToOne: false
+            referencedRelation: "startups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       startups: {
         Row: {
           certified_by: string | null
           created_at: string
           description: string
+          downvotes: number
           founded_year: number
           founder_email: string
           founder_name: string
@@ -106,6 +265,7 @@ export type Database = {
           stage: string
           team_size: number
           updated_at: string
+          upvotes: number
           user_id: string
           website: string | null
         }
@@ -113,6 +273,7 @@ export type Database = {
           certified_by?: string | null
           created_at?: string
           description: string
+          downvotes?: number
           founded_year: number
           founder_email: string
           founder_name: string
@@ -125,6 +286,7 @@ export type Database = {
           stage: string
           team_size?: number
           updated_at?: string
+          upvotes?: number
           user_id: string
           website?: string | null
         }
@@ -132,6 +294,7 @@ export type Database = {
           certified_by?: string | null
           created_at?: string
           description?: string
+          downvotes?: number
           founded_year?: number
           founder_email?: string
           founder_name?: string
@@ -144,6 +307,7 @@ export type Database = {
           stage?: string
           team_size?: number
           updated_at?: string
+          upvotes?: number
           user_id?: string
           website?: string | null
         }

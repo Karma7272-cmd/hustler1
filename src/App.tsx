@@ -12,6 +12,8 @@ import Investors from "./pages/Investors";
 import RegisterStartup from "./pages/RegisterStartup";
 import RegisterInvestor from "./pages/RegisterInvestor";
 import Profile from "./pages/Profile";
+import Posts from "./pages/Posts";
+import Pricing from "./pages/Pricing";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +34,8 @@ const App = () => (
             <Route path="/register-startup" element={<RegisterStartup />} />
             <Route path="/register-investor" element={<RegisterInvestor />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/posts" element={<Posts />} />
+            <Route path="/pricing" element={<Pricing />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

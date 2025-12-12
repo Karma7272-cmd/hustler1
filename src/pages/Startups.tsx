@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { useStartups } from "@/hooks/useStartups";
-import { Badge } from "@/components/ui/badge";
+import { StartupCard } from "@/components/StartupCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
@@ -12,15 +12,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
-import { 
-  Search, 
-  MapPin, 
-  Users, 
-  Calendar, 
-  CheckCircle2,
-  Building2,
-  Loader2
-} from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const industries = [
@@ -42,25 +34,6 @@ const stages = [
   { value: "series-b", label: "Series B" },
   { value: "growth", label: "Growth" },
 ];
-
-function formatCurrency(amount: number): string {
-  if (amount >= 1000000) {
-    return `$${(amount / 1000000).toFixed(1)}M`;
-  }
-  return `$${(amount / 1000).toFixed(0)}K`;
-}
-
-function getStageColor(stage: string): string {
-  const colors: Record<string, string> = {
-    idea: "bg-muted text-muted-foreground",
-    mvp: "bg-accent/20 text-accent",
-    seed: "bg-primary/20 text-primary",
-    "series-a": "bg-primary/30 text-primary",
-    "series-b": "bg-primary/40 text-primary",
-    growth: "bg-primary text-primary-foreground",
-  };
-  return colors[stage] || "bg-muted text-muted-foreground";
-}
 
 export default function Startups() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -146,74 +119,17 @@ export default function Startups() {
           {!isLoading && (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredStartups.map((startup, index) => (
-                <div
+                <StartupCard
                   key={startup.id}
-                  className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in cursor-pointer"
-                  style={{ animationDelay: `${index * 0.05}s` }}
+                  startup={{
+                    ...startup,
+                    funding_goal: Number(startup.funding_goal),
+                    upvotes: startup.upvotes ?? 0,
+                    downvotes: startup.downvotes ?? 0,
+                  }}
                   onClick={() => navigate(`/startups/${startup.id}`)}
-                >
-                  {/* Header */}
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <Building2 className="h-6 w-6 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-display font-semibold text-lg flex items-center gap-2">
-                          {startup.name}
-                          {startup.is_certified && (
-                            <CheckCircle2 className="h-4 w-4 text-primary" />
-                          )}
-                        </h3>
-                        <Badge className={getStageColor(startup.stage)}>
-                          {startup.stage.replace("-", " ").toUpperCase()}
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                    {startup.description}
-                  </p>
-
-                  {/* Meta Info */}
-                  <div className="space-y-2 mb-4 text-sm">
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <MapPin className="h-4 w-4" />
-                      {startup.location}
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Users className="h-4 w-4" />
-                      {startup.team_size} team members
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Calendar className="h-4 w-4" />
-                      Founded {startup.founded_year}
-                    </div>
-                  </div>
-
-                  {/* Funding & Industry */}
-                  <div className="flex items-center justify-between pt-4 border-t border-border/50">
-                    <div>
-                      <div className="text-xs text-muted-foreground">Seeking</div>
-                      <div className="font-display font-semibold text-primary">
-                        {formatCurrency(Number(startup.funding_goal))}
-                      </div>
-                    </div>
-                    <Badge variant="outline" className="capitalize">
-                      {startup.industry.replace("-", "/")}
-                    </Badge>
-                  </div>
-
-                  {/* Certified By */}
-                  {startup.is_certified && startup.certified_by && (
-                    <div className="mt-4 pt-4 border-t border-border/50">
-                      <div className="text-xs text-muted-foreground mb-1">Certified by</div>
-                      <div className="text-sm font-medium text-primary">{startup.certified_by}</div>
-                    </div>
-                  )}
-                </div>
+                  animationDelay={`${index * 0.05}s`}
+                />
               ))}
             </div>
           )}
