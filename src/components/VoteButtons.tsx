@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowUp, ArrowDown } from "lucide-react";
+import { ThumbsUp, ThumbsDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface VoteButtonsProps {
@@ -35,7 +35,7 @@ export function VoteButtons({
         onClick={() => onVote("up")}
         disabled={disabled}
       >
-        <ArrowUp className={iconSize} strokeWidth={3} />
+        <ThumbsUp className={iconSize} />
         <span className="text-sm font-medium">{upvotes}</span>
       </Button>
       <Button
@@ -49,7 +49,7 @@ export function VoteButtons({
         onClick={() => onVote("down")}
         disabled={disabled}
       >
-        <ArrowDown className={iconSize} strokeWidth={3} />
+        <ThumbsDown className={iconSize} />
         <span className="text-sm font-medium">{downvotes}</span>
       </Button>
     </div>
