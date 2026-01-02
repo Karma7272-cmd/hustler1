@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ThumbsUp, ThumbsDown } from "lucide-react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface VoteButtonsProps {
@@ -35,7 +35,7 @@ export function VoteButtons({
         onClick={() => onVote("up")}
         disabled={disabled}
       >
-        <ThumbsUp className={iconSize} />
+        <ChevronUp className={iconSize} />
         <span className="text-sm font-medium">{upvotes}</span>
       </Button>
       <Button
@@ -49,7 +49,7 @@ export function VoteButtons({
         onClick={() => onVote("down")}
         disabled={disabled}
       >
-        <ThumbsDown className={iconSize} />
+        <ChevronDown className={iconSize} />
         <span className="text-sm font-medium">{downvotes}</span>
       </Button>
     </div>
