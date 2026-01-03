@@ -5,22 +5,35 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Rocket, Users, User, PlusCircle, Building2, LogIn, Menu, FileText, DollarSign } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
-
-const navLinks = [
-  { to: "/startups", label: "Startups", icon: Rocket },
-  { to: "/investors", label: "Investors", icon: Users },
-  { to: "/posts", label: "Posts", icon: FileText },
-  { to: "/pricing", label: "Pricing", icon: DollarSign },
-  { to: "/register-startup", label: "Register", icon: PlusCircle },
-];
-
+const navLinks = [{
+  to: "/startups",
+  label: "Startups",
+  icon: Rocket
+}, {
+  to: "/investors",
+  label: "Investors",
+  icon: Users
+}, {
+  to: "/posts",
+  label: "Posts",
+  icon: FileText
+}, {
+  to: "/pricing",
+  label: "Pricing",
+  icon: DollarSign
+}, {
+  to: "/register-startup",
+  label: "Register",
+  icon: PlusCircle
+}];
 export const Navbar = forwardRef<HTMLElement>((_, ref) => {
   const location = useLocation();
-  const { user, loading } = useAuth();
+  const {
+    user,
+    loading
+  } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  return (
-    <nav ref={ref} className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+  return <nav ref={ref} className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
@@ -28,64 +41,42 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
               <Building2 className="h-5 w-5 text-primary" />
             </div>
             <span className="font-display text-xl font-bold">
-              Venture<span className="text-primary">Hub</span>
+              ​WHUB
             </span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.to;
-              return (
-                <Link key={link.to} to={link.to}>
-                  <Button
-                    variant="ghost"
-                    className={cn(
-                      "gap-2 transition-all",
-                      isActive && "bg-secondary text-foreground"
-                    )}
-                  >
+            {navLinks.map(link => {
+            const isActive = location.pathname === link.to;
+            return <Link key={link.to} to={link.to}>
+                  <Button variant="ghost" className={cn("gap-2 transition-all", isActive && "bg-secondary text-foreground")}>
                     <link.icon className="h-4 w-4" />
                     {link.label}
                   </Button>
-                </Link>
-              );
-            })}
-            {user && (
-              <Link to="/profile">
-                <Button
-                  variant="ghost"
-                  className={cn(
-                    "gap-2 transition-all",
-                    location.pathname === "/profile" && "bg-secondary text-foreground"
-                  )}
-                >
+                </Link>;
+          })}
+            {user && <Link to="/profile">
+                <Button variant="ghost" className={cn("gap-2 transition-all", location.pathname === "/profile" && "bg-secondary text-foreground")}>
                   <User className="h-4 w-4" />
                   Profile
                 </Button>
-              </Link>
-            )}
+              </Link>}
           </div>
 
           <div className="flex items-center gap-3">
             {/* Desktop Auth Button */}
-            {!loading && (
-              user ? (
-                <Link to="/profile">
+            {!loading && (user ? <Link to="/profile">
                   <Button variant="default" className="hidden md:flex gap-2">
                     <User className="h-4 w-4" />
                     My Account
                   </Button>
-                </Link>
-              ) : (
-                <Link to="/auth">
+                </Link> : <Link to="/auth">
                   <Button variant="default" className="hidden md:flex gap-2">
                     <LogIn className="h-4 w-4" />
                     Sign In
                   </Button>
-                </Link>
-              )
-            )}
+                </Link>)}
 
             {/* Mobile Menu */}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -107,61 +98,35 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    {navLinks.map((link) => {
-                      const isActive = location.pathname === link.to;
-                      return (
-                        <Link 
-                          key={link.to} 
-                          to={link.to}
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          <Button
-                            variant="ghost"
-                            className={cn(
-                              "w-full justify-start gap-3 h-12",
-                              isActive && "bg-secondary text-foreground"
-                            )}
-                          >
+                    {navLinks.map(link => {
+                    const isActive = location.pathname === link.to;
+                    return <Link key={link.to} to={link.to} onClick={() => setMobileMenuOpen(false)}>
+                          <Button variant="ghost" className={cn("w-full justify-start gap-3 h-12", isActive && "bg-secondary text-foreground")}>
                             <link.icon className="h-5 w-5" />
                             {link.label}
                           </Button>
-                        </Link>
-                      );
-                    })}
-                    {user && (
-                      <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
-                        <Button
-                          variant="ghost"
-                          className={cn(
-                            "w-full justify-start gap-3 h-12",
-                            location.pathname === "/profile" && "bg-secondary text-foreground"
-                          )}
-                        >
+                        </Link>;
+                  })}
+                    {user && <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
+                        <Button variant="ghost" className={cn("w-full justify-start gap-3 h-12", location.pathname === "/profile" && "bg-secondary text-foreground")}>
                           <User className="h-5 w-5" />
                           Profile
                         </Button>
-                      </Link>
-                    )}
+                      </Link>}
                   </div>
 
                   <div className="border-t border-border pt-4 mt-4">
-                    {!loading && (
-                      user ? (
-                        <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
+                    {!loading && (user ? <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
                           <Button variant="default" className="w-full gap-2">
                             <User className="h-4 w-4" />
                             My Account
                           </Button>
-                        </Link>
-                      ) : (
-                        <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
+                        </Link> : <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
                           <Button variant="default" className="w-full gap-2">
                             <LogIn className="h-4 w-4" />
                             Sign In
                           </Button>
-                        </Link>
-                      )
-                    )}
+                        </Link>)}
                   </div>
                 </div>
               </SheetContent>
@@ -169,8 +134,6 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
           </div>
         </div>
       </div>
-    </nav>
-  );
+    </nav>;
 });
-
 Navbar.displayName = "Navbar";
