@@ -6,62 +6,59 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useStartups } from "@/hooks/useStartups";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
-
-const stats = [
-  { value: "500+", label: "Startups Registered" },
-  { value: "150+", label: "Active Investors" },
-  { value: "$50M+", label: "Funding Connected" },
-  { value: "92%", label: "Certification Rate" },
-];
-
-const features = [
-  {
-    icon: Shield,
-    title: "Verified Certification",
-    description: "Get your startup certified by verified investors to build credibility and trust.",
-  },
-  {
-    icon: Rocket,
-    title: "Startup Showcase",
-    description: "Present your vision to a curated network of active investors seeking opportunities.",
-  },
-  {
-    icon: Users,
-    title: "Investor Network",
-    description: "Connect with verified investors who match your industry and funding requirements.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Growth Tracking",
-    description: "Monitor your startup's progress and milestones through our comprehensive dashboard.",
-  },
-];
-
-const trendingThreads = [
-  {
-    community: "v/venturehub",
-    title: "Best AI Startups: Nominate Your Favorites for the VentureHub Awards",
-    upvotes: 315,
-    comments: 42,
-    online: 10,
-  },
-  {
-    community: "v/funding",
-    title: "The Funding Reset: What's Changed in 2024",
-    upvotes: 11,
-    comments: 0,
-  },
-  {
-    community: "v/growth",
-    title: "How to reach your first 1000 users",
-    upvotes: 16,
-    comments: 0,
-  },
-];
-
-function WelcomeBanner({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-border rounded-xl p-6 mb-8 flex items-start justify-between">
+const stats = [{
+  value: "500+",
+  label: "Startups Registered"
+}, {
+  value: "150+",
+  label: "Active Investors"
+}, {
+  value: "$50M+",
+  label: "Funding Connected"
+}, {
+  value: "92%",
+  label: "Certification Rate"
+}];
+const features = [{
+  icon: Shield,
+  title: "Verified Certification",
+  description: "Get your startup certified by verified investors to build credibility and trust."
+}, {
+  icon: Rocket,
+  title: "Startup Showcase",
+  description: "Present your vision to a curated network of active investors seeking opportunities."
+}, {
+  icon: Users,
+  title: "Investor Network",
+  description: "Connect with verified investors who match your industry and funding requirements."
+}, {
+  icon: TrendingUp,
+  title: "Growth Tracking",
+  description: "Monitor your startup's progress and milestones through our comprehensive dashboard."
+}];
+const trendingThreads = [{
+  community: "v/venturehub",
+  title: "Best AI Startups: Nominate Your Favorites for the VentureHub Awards",
+  upvotes: 315,
+  comments: 42,
+  online: 10
+}, {
+  community: "v/funding",
+  title: "The Funding Reset: What's Changed in 2024",
+  upvotes: 11,
+  comments: 0
+}, {
+  community: "v/growth",
+  title: "How to reach your first 1000 users",
+  upvotes: 16,
+  comments: 0
+}];
+function WelcomeBanner({
+  onClose
+}: {
+  onClose: () => void;
+}) {
+  return <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-border rounded-xl p-6 mb-8 flex items-start justify-between">
       <div className="flex items-start gap-4">
         <div className="h-12 w-12 rounded-xl bg-primary/20 flex items-center justify-center">
           <Rocket className="h-6 w-6 text-primary" />
@@ -79,32 +76,31 @@ function WelcomeBanner({ onClose }: { onClose: () => void }) {
       <Button variant="ghost" size="icon" onClick={onClose} className="shrink-0">
         <X className="h-5 w-5" />
       </Button>
-    </div>
-  );
+    </div>;
 }
-
-function StartupListItem({ startup, rank }: { startup: any; rank: number }) {
+function StartupListItem({
+  startup,
+  rank
+}: {
+  startup: any;
+  rank: number;
+}) {
   const industryColors: Record<string, string> = {
     "Technology": "bg-blue-500/10 text-blue-400",
     "FinTech": "bg-green-500/10 text-green-400",
     "HealthTech": "bg-red-500/10 text-red-400",
     "EdTech": "bg-purple-500/10 text-purple-400",
     "AI/ML": "bg-amber-500/10 text-amber-400",
-    "SaaS": "bg-cyan-500/10 text-cyan-400",
+    "SaaS": "bg-cyan-500/10 text-cyan-400"
   };
-
-  return (
-    <div className="border border-border rounded-xl p-4 hover:border-primary/30 transition-all bg-card/50 hover:bg-card">
+  return <div className="border border-border rounded-xl p-4 hover:border-primary/30 transition-all bg-card/50 hover:bg-card">
       <div className="flex items-center gap-4">
         {/* Rank & Icon */}
         <div className="flex items-center gap-3">
           <span className="text-muted-foreground font-medium w-6 text-center">{rank}.</span>
-          <div 
-            className="h-14 w-14 rounded-xl flex items-center justify-center text-2xl font-bold"
-            style={{ 
-              background: `linear-gradient(135deg, hsl(${(rank * 50) % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))` 
-            }}
-          >
+          <div className="h-14 w-14 rounded-xl flex items-center justify-center text-2xl font-bold" style={{
+          background: `linear-gradient(135deg, hsl(${rank * 50 % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))`
+        }}>
             {startup.name.charAt(0)}
           </div>
         </div>
@@ -112,17 +108,12 @@ function StartupListItem({ startup, rank }: { startup: any; rank: number }) {
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <Link 
-              to={`/startups/${startup.id}`} 
-              className="font-semibold text-foreground hover:text-primary transition-colors truncate"
-            >
+            <Link to={`/startups/${startup.id}`} className="font-semibold text-foreground hover:text-primary transition-colors truncate">
               {startup.name}
             </Link>
-            {startup.website && (
-              <a href={startup.website} target="_blank" rel="noopener noreferrer">
+            {startup.website && <a href={startup.website} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-4 w-4 text-muted-foreground hover:text-primary" />
-              </a>
-            )}
+              </a>}
           </div>
           <p className="text-muted-foreground text-sm line-clamp-1">{startup.description}</p>
           <div className="flex items-center gap-2 mt-2">
@@ -136,27 +127,20 @@ function StartupListItem({ startup, rank }: { startup: any; rank: number }) {
 
         {/* Vote & Comments */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="flex flex-col items-center border border-border rounded-lg px-4 py-2 hover:border-primary/50 transition-colors cursor-pointer">
-            <MessageCircle className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">{Math.floor(Math.random() * 20)}</span>
-          </div>
+          
           <div className="flex flex-col items-center border border-border rounded-lg px-4 py-2 hover:border-primary/50 transition-colors cursor-pointer bg-primary/5">
             <ArrowUp className="h-4 w-4 text-primary" strokeWidth={3} />
             <span className="text-sm font-medium">{startup.upvotes}</span>
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 }
-
 function TrendingSidebar() {
-  return (
-    <div className="space-y-6">
+  return <div className="space-y-6">
       <h3 className="font-semibold text-lg">Trending Discussions</h3>
       <div className="space-y-4">
-        {trendingThreads.map((thread, index) => (
-          <div key={index} className="space-y-2">
+        {trendingThreads.map((thread, index) => <div key={index} className="space-y-2">
             <div className="flex items-center gap-2 text-sm">
               {index === 0 && <Flame className="h-4 w-4 text-orange-500" />}
               <span className="text-muted-foreground">{thread.community}</span>
@@ -171,28 +155,23 @@ function TrendingSidebar() {
               <span className="flex items-center gap-1">
                 <MessageCircle className="h-3 w-3" /> {thread.comments}
               </span>
-              {thread.online && (
-                <span className="flex items-center gap-1">
+              {thread.online && <span className="flex items-center gap-1">
                   <span className="h-2 w-2 bg-green-500 rounded-full" />
                   {thread.online} online
-                </span>
-              )}
+                </span>}
             </div>
-          </div>
-        ))}
+          </div>)}
       </div>
-    </div>
-  );
+    </div>;
 }
-
 function AuthenticatedHome() {
   const [showBanner, setShowBanner] = useState(true);
-  const { data: startups, isLoading } = useStartups();
-
+  const {
+    data: startups,
+    isLoading
+  } = useStartups();
   const sortedStartups = startups?.slice().sort((a, b) => b.upvotes - a.upvotes) || [];
-
-  return (
-    <Layout>
+  return <Layout>
       <div className="container mx-auto px-4 py-8">
         {showBanner && <WelcomeBanner onClose={() => setShowBanner(false)} />}
         
@@ -201,10 +180,8 @@ function AuthenticatedHome() {
           <div className="flex-1 min-w-0">
             <h2 className="font-display text-2xl font-bold mb-6">Top Startups Today</h2>
             
-            {isLoading ? (
-              <div className="space-y-4">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="border border-border rounded-xl p-4 animate-pulse">
+            {isLoading ? <div className="space-y-4">
+                {[1, 2, 3, 4, 5].map(i => <div key={i} className="border border-border rounded-xl p-4 animate-pulse">
                     <div className="flex items-center gap-4">
                       <div className="h-14 w-14 bg-muted rounded-xl" />
                       <div className="flex-1 space-y-2">
@@ -212,17 +189,10 @@ function AuthenticatedHome() {
                         <div className="h-3 bg-muted rounded w-2/3" />
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            ) : sortedStartups.length > 0 ? (
-              <div className="space-y-4">
-                {sortedStartups.map((startup, index) => (
-                  <StartupListItem key={startup.id} startup={startup} rank={index + 1} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 text-muted-foreground">
+                  </div>)}
+              </div> : sortedStartups.length > 0 ? <div className="space-y-4">
+                {sortedStartups.map((startup, index) => <StartupListItem key={startup.id} startup={startup} rank={index + 1} />)}
+              </div> : <div className="text-center py-12 text-muted-foreground">
                 <Rocket className="h-12 w-12 mx-auto mb-4 opacity-50" />
                 <p>No startups yet. Be the first to register!</p>
                 <Link to="/register-startup">
@@ -230,8 +200,7 @@ function AuthenticatedHome() {
                     Register Your Startup
                   </Button>
                 </Link>
-              </div>
-            )}
+              </div>}
           </div>
 
           {/* Sidebar */}
@@ -260,13 +229,10 @@ function AuthenticatedHome() {
           </aside>
         </div>
       </div>
-    </Layout>
-  );
+    </Layout>;
 }
-
 function GuestHome() {
-  return (
-    <Layout>
+  return <Layout>
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Effects */}
@@ -280,17 +246,23 @@ function GuestHome() {
               Trusted by 500+ startups worldwide
             </div>
             
-            <h1 className="font-display text-5xl md:text-7xl font-bold leading-tight animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <h1 className="font-display text-5xl md:text-7xl font-bold leading-tight animate-fade-in" style={{
+            animationDelay: "0.1s"
+          }}>
               Where Startups Get
               <span className="gradient-text block">Certified & Funded</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in" style={{
+            animationDelay: "0.2s"
+          }}>
               Register your startup, connect with verified investors, and get certified 
               to stand out in the competitive startup ecosystem.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{
+            animationDelay: "0.3s"
+          }}>
               <Link to="/register-startup">
                 <Button variant="hero" className="group">
                   Register Your Startup
@@ -311,18 +283,14 @@ function GuestHome() {
       <section className="py-16 border-y border-border/50 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div 
-                key={stat.label} 
-                className="text-center animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+            {stats.map((stat, index) => <div key={stat.label} className="text-center animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <div className="font-display text-4xl md:text-5xl font-bold gradient-text">
                   {stat.value}
                 </div>
                 <div className="text-muted-foreground mt-2">{stat.label}</div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -340,19 +308,15 @@ function GuestHome() {
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <div 
-                key={feature.title}
-                className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+            {features.map((feature, index) => <div key={feature.title} className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-display text-lg font-semibold mb-2">{feature.title}</h3>
                 <p className="text-muted-foreground text-sm">{feature.description}</p>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -392,22 +356,19 @@ function GuestHome() {
           © 2024 VentureHub. All rights reserved.
         </div>
       </footer>
-    </Layout>
-  );
+    </Layout>;
 }
-
 export default function Index() {
-  const { user, loading } = useAuth();
-
+  const {
+    user,
+    loading
+  } = useAuth();
   if (loading) {
-    return (
-      <Layout>
+    return <Layout>
         <div className="min-h-screen flex items-center justify-center">
           <div className="animate-spin h-8 w-8 border-2 border-primary border-t-transparent rounded-full" />
         </div>
-      </Layout>
-    );
+      </Layout>;
   }
-
   return user ? <AuthenticatedHome /> : <GuestHome />;
 }
