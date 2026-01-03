@@ -98,10 +98,14 @@ function StartupListItem({
         {/* Rank & Icon */}
         <div className="flex items-center gap-3">
           <span className="text-muted-foreground font-medium w-6 text-center">{rank}.</span>
-          <div className="h-14 w-14 rounded-xl flex items-center justify-center text-2xl font-bold" style={{
-          background: `linear-gradient(135deg, hsl(${rank * 50 % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))`
+          <div className="h-14 w-14 rounded-xl flex items-center justify-center text-2xl font-bold overflow-hidden" style={{
+          background: startup.logo_url ? 'transparent' : `linear-gradient(135deg, hsl(${rank * 50 % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))`
         }}>
-            {startup.name.charAt(0)}
+            {startup.logo_url ? (
+              <img src={startup.logo_url} alt={startup.name} className="h-full w-full object-cover rounded-xl" />
+            ) : (
+              startup.name.charAt(0)
+            )}
           </div>
         </div>
 

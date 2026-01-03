@@ -261,6 +261,7 @@ export type Database = {
           industry: string
           is_certified: boolean
           location: string
+          logo_url: string | null
           name: string
           stage: string
           team_size: number
@@ -282,6 +283,7 @@ export type Database = {
           industry: string
           is_certified?: boolean
           location: string
+          logo_url?: string | null
           name: string
           stage: string
           team_size?: number
@@ -303,6 +305,7 @@ export type Database = {
           industry?: string
           is_certified?: boolean
           location?: string
+          logo_url?: string | null
           name?: string
           stage?: string
           team_size?: number
