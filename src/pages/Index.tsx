@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
-import { ArrowRight, Shield, Rocket, Users, TrendingUp, CheckCircle2, X, MessageCircle, ArrowUp, ExternalLink, Flame } from "lucide-react";
+import { ArrowRight, Shield, Rocket, Users, TrendingUp, CheckCircle2, X, MessageCircle, ArrowUp, ArrowDown, ExternalLink, Flame } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useStartups } from "@/hooks/useStartups";
 import { Badge } from "@/components/ui/badge";
@@ -127,10 +127,13 @@ function StartupListItem({
 
         {/* Vote & Comments */}
         <div className="flex items-center gap-3 shrink-0">
-          
-          <div className="flex flex-col items-center border border-border rounded-lg px-4 py-2 hover:border-primary/50 transition-colors cursor-pointer bg-primary/5">
+          <div className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-primary/50 transition-colors cursor-pointer bg-primary/5">
             <ArrowUp className="h-4 w-4 text-primary" strokeWidth={3} />
             <span className="text-sm font-medium">{startup.upvotes}</span>
+          </div>
+          <div className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-destructive/50 transition-colors cursor-pointer bg-destructive/5">
+            <ArrowDown className="h-4 w-4 text-destructive" strokeWidth={3} />
+            <span className="text-sm font-medium">{startup.downvotes}</span>
           </div>
         </div>
       </div>
