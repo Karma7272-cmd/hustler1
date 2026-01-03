@@ -69,12 +69,6 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
                   </Button>
                 </Link>;
           })}
-            {user && <Link to="/profile">
-                <Button variant="ghost" className={cn("gap-2 transition-all", location.pathname === "/profile" && "bg-secondary text-foreground")}>
-                  <User className="h-4 w-4" />
-                  Profile
-                </Button>
-              </Link>}
           </div>
 
           <div className="flex items-center gap-3">
