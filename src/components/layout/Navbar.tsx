@@ -2,7 +2,8 @@ import { forwardRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Rocket, Users, User, PlusCircle, Building2, LogIn, Menu, FileText, DollarSign } from "lucide-react";
+import { Rocket, Users, User, PlusCircle, Building2, LogIn, Menu, FileText, DollarSign, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 const navLinks = [{
@@ -44,6 +45,18 @@ export const Navbar = forwardRef<HTMLElement>((_, ref) => {
               ​WHUB
             </span>
           </Link>
+
+          {/* Search Container */}
+          <div className="hidden md:flex items-center flex-1 max-w-md mx-4">
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input 
+                type="text"
+                placeholder="Search startups, investors..."
+                className="pl-10 bg-secondary/50 border-border/50 focus:bg-background"
+              />
+            </div>
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
