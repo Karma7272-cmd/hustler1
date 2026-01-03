@@ -20,6 +20,7 @@ interface StartupCardProps {
     certified_by: string | null;
     upvotes: number;
     downvotes: number;
+    logo_url?: string | null;
   };
   onClick: () => void;
   animationDelay?: string;
@@ -81,8 +82,12 @@ export function StartupCard({ startup, onClick, animationDelay }: StartupCardPro
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-            <Building2 className="h-6 w-6 text-primary" />
+          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors overflow-hidden">
+            {startup.logo_url ? (
+              <img src={startup.logo_url} alt={startup.name} className="h-full w-full object-cover" />
+            ) : (
+              <Building2 className="h-6 w-6 text-primary" />
+            )}
           </div>
           <div>
             <h3 className="font-display font-semibold text-lg flex items-center gap-2">

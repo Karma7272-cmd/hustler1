@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,10 @@ import {
   Users,
   Calendar,
   DollarSign,
-  CheckCircle2
+  CheckCircle2,
+  Upload,
+  Image as ImageIcon,
+  X
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -57,6 +60,10 @@ export default function RegisterStartup() {
   const navigate = useNavigate();
   const updateProfile = useUpdateProfile();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string | null>(null);
+  const [logoInputType, setLogoInputType] = useState<"upload" | "url">("upload");
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -69,6 +76,7 @@ export default function RegisterStartup() {
     founderName: "",
     founderEmail: "",
     teamSize: "",
+    logoUrl: "",
   });
 
   useEffect(() => {
@@ -81,6 +89,42 @@ export default function RegisterStartup() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: "File too large",
+          description: "Please upload an image smaller than 5MB",
+          variant: "destructive",
+        });
+        return;
+      }
+      setLogoFile(file);
+      setLogoPreview(URL.createObjectURL(file));
+      setFormData((prev) => ({ ...prev, logoUrl: "" }));
+    }
+  };
+
+  const handleLogoUrlChange = (url: string) => {
+    setFormData((prev) => ({ ...prev, logoUrl: url }));
+    if (url) {
+      setLogoPreview(url);
+      setLogoFile(null);
+    } else {
+      setLogoPreview(null);
+    }
+  };
+
+  const clearLogo = () => {
+    setLogoFile(null);
+    setLogoPreview(null);
+    setFormData((prev) => ({ ...prev, logoUrl: "" }));
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
@@ -88,6 +132,26 @@ export default function RegisterStartup() {
     setIsSubmitting(true);
 
     try {
+      let finalLogoUrl = formData.logoUrl || null;
+
+      // Upload file if selected
+      if (logoFile) {
+        const fileExt = logoFile.name.split('.').pop();
+        const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+        
+        const { error: uploadError } = await supabase.storage
+          .from('startup-logos')
+          .upload(fileName, logoFile);
+
+        if (uploadError) throw uploadError;
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('startup-logos')
+          .getPublicUrl(fileName);
+
+        finalLogoUrl = publicUrl;
+      }
+
       const { error } = await supabase.from("startups").insert({
         user_id: user.id,
         name: formData.name,
@@ -101,6 +165,7 @@ export default function RegisterStartup() {
         founder_name: formData.founderName,
         founder_email: formData.founderEmail,
         team_size: Number(formData.teamSize),
+        logo_url: finalLogoUrl,
       });
 
       if (error) throw error;
@@ -185,6 +250,105 @@ export default function RegisterStartup() {
                       className="pl-10 bg-background/50"
                     />
                   </div>
+                </div>
+                
+                {/* Logo Upload Section */}
+                <div className="md:col-span-2 space-y-4">
+                  <Label>Startup Logo</Label>
+                  <div className="flex gap-2 mb-3">
+                    <Button
+                      type="button"
+                      variant={logoInputType === "upload" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setLogoInputType("upload")}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      Upload
+                    </Button>
+                    <Button
+                      type="button"
+                      variant={logoInputType === "url" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setLogoInputType("url")}
+                    >
+                      <Globe className="h-4 w-4 mr-2" />
+                      URL
+                    </Button>
+                  </div>
+
+                  {logoInputType === "upload" ? (
+                    <div className="flex items-start gap-4">
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="hidden"
+                        id="logo-upload"
+                      />
+                      <label
+                        htmlFor="logo-upload"
+                        className="flex flex-col items-center justify-center w-32 h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:border-primary/50 transition-colors bg-background/50"
+                      >
+                        {logoPreview ? (
+                          <img
+                            src={logoPreview}
+                            alt="Logo preview"
+                            className="w-full h-full object-cover rounded-xl"
+                          />
+                        ) : (
+                          <>
+                            <ImageIcon className="h-8 w-8 text-muted-foreground mb-2" />
+                            <span className="text-xs text-muted-foreground">Click to upload</span>
+                          </>
+                        )}
+                      </label>
+                      {logoPreview && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={clearLogo}
+                          className="shrink-0"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      )}
+                      <p className="text-xs text-muted-foreground">
+                        PNG, JPG up to 5MB
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-4">
+                      <div className="relative flex-1">
+                        <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                          placeholder="https://example.com/logo.png"
+                          value={formData.logoUrl}
+                          onChange={(e) => handleLogoUrlChange(e.target.value)}
+                          className="pl-10 bg-background/50"
+                        />
+                      </div>
+                      {logoPreview && (
+                        <div className="relative">
+                          <img
+                            src={logoPreview}
+                            alt="Logo preview"
+                            className="w-16 h-16 object-cover rounded-lg border border-border"
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={clearLogo}
+                            className="absolute -top-2 -right-2 h-6 w-6 rounded-full bg-background border border-border"
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className="md:col-span-2 space-y-2">
                   <Label htmlFor="description">Description *</Label>
