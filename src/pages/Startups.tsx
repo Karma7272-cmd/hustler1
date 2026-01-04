@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { useStartups } from "@/hooks/useStartups";
 import { StartupCard } from "@/components/StartupCard";
@@ -36,12 +36,21 @@ const stages = [
 ];
 
 export default function Startups() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
   const [selectedIndustry, setSelectedIndustry] = useState("all");
   const [selectedStage, setSelectedStage] = useState("all");
   const navigate = useNavigate();
   
   const { data: startups = [], isLoading } = useStartups();
+
+  // Sync search query with URL params
+  useEffect(() => {
+    const searchFromUrl = searchParams.get("search");
+    if (searchFromUrl) {
+      setSearchQuery(searchFromUrl);
+    }
+  }, [searchParams]);
 
   const filteredStartups = startups.filter((startup) => {
     const matchesSearch = 
