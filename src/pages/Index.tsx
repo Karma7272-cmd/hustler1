@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { ArrowRight, Shield, Rocket, Users, TrendingUp, CheckCircle2, X, MessageCircle, ArrowUp, ArrowDown, ExternalLink, Flame } from "lucide-react";
@@ -85,6 +85,7 @@ function StartupListItem({
   startup: any;
   rank: number;
 }) {
+  const navigate = useNavigate();
   const industryColors: Record<string, string> = {
     "Technology": "bg-blue-500/10 text-blue-400",
     "FinTech": "bg-green-500/10 text-green-400",
@@ -93,14 +94,28 @@ function StartupListItem({
     "AI/ML": "bg-amber-500/10 text-amber-400",
     "SaaS": "bg-cyan-500/10 text-cyan-400"
   };
-  return <div className="border border-border rounded-xl p-4 hover:border-primary/30 transition-all bg-card/50 hover:bg-card">
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Don't navigate if clicking on external link or vote buttons
+    const target = e.target as HTMLElement;
+    if (target.closest('a[href^="http"]') || target.closest('[data-vote-button]')) {
+      return;
+    }
+    navigate(`/startups/${startup.id}`);
+  };
+
+  return (
+    <div 
+      onClick={handleCardClick}
+      className="border border-border rounded-xl p-4 hover:border-primary/30 transition-all bg-card/50 hover:bg-card cursor-pointer"
+    >
       <div className="flex items-center gap-4">
         {/* Rank & Icon */}
         <div className="flex items-center gap-3">
           <span className="text-muted-foreground font-medium w-6 text-center">{rank}.</span>
           <div className="h-14 w-14 rounded-xl flex items-center justify-center text-2xl font-bold overflow-hidden" style={{
-          background: startup.logo_url ? 'transparent' : `linear-gradient(135deg, hsl(${rank * 50 % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))`
-        }}>
+            background: startup.logo_url ? 'transparent' : `linear-gradient(135deg, hsl(${rank * 50 % 360}, 70%, 50%), hsl(${(rank * 50 + 40) % 360}, 70%, 40%))`
+          }}>
             {startup.logo_url ? (
               <img src={startup.logo_url} alt={startup.name} className="h-full w-full object-cover rounded-xl" />
             ) : (
@@ -112,12 +127,14 @@ function StartupListItem({
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <Link to={`/startups/${startup.id}`} className="font-semibold text-foreground hover:text-primary transition-colors truncate">
+            <span className="font-semibold text-foreground hover:text-primary transition-colors truncate">
               {startup.name}
-            </Link>
-            {startup.website && <a href={startup.website} target="_blank" rel="noopener noreferrer">
+            </span>
+            {startup.website && (
+              <a href={startup.website} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
                 <ExternalLink className="h-4 w-4 text-muted-foreground hover:text-primary" />
-              </a>}
+              </a>
+            )}
           </div>
           <p className="text-muted-foreground text-sm line-clamp-1">{startup.description}</p>
           <div className="flex items-center gap-2 mt-2">
@@ -131,17 +148,26 @@ function StartupListItem({
 
         {/* Vote & Comments */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-primary/50 transition-colors cursor-pointer bg-primary/5">
+          <div 
+            data-vote-button
+            onClick={(e) => e.stopPropagation()}
+            className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-primary/50 transition-colors cursor-pointer bg-primary/5"
+          >
             <ArrowUp className="h-4 w-4 text-primary" strokeWidth={3} />
             <span className="text-sm font-medium">{startup.upvotes}</span>
           </div>
-          <div className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-destructive/50 transition-colors cursor-pointer bg-destructive/5">
+          <div 
+            data-vote-button
+            onClick={(e) => e.stopPropagation()}
+            className="flex flex-col items-center border border-border rounded-lg px-3 py-2 hover:border-destructive/50 transition-colors cursor-pointer bg-destructive/5"
+          >
             <ArrowDown className="h-4 w-4 text-destructive" strokeWidth={3} />
             <span className="text-sm font-medium">{startup.downvotes}</span>
           </div>
         </div>
       </div>
-    </div>;
+    </div>
+  );
 }
 function TrendingSidebar() {
   return <div className="space-y-6">
