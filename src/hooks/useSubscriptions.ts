@@ -1,13 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type PlanType = 
-  | "certification_1month"
-  | "certification_3months"
-  | "certification_6months"
-  | "certification_12months"
-  | "advertisement";
-
+export type PlanType = "verified_monthly";
 export interface Subscription {
   id: string;
   startup_id: string;
@@ -21,11 +15,7 @@ export interface Subscription {
 }
 
 export const PRICING_PLANS = {
-  certification_1month: { name: "1 Month Certification", price: 49, duration: 30 },
-  certification_3months: { name: "3 Months Certification", price: 129, duration: 90 },
-  certification_6months: { name: "6 Months Certification", price: 229, duration: 180 },
-  certification_12months: { name: "12 Months Certification", price: 399, duration: 365 },
-  advertisement: { name: "Website Advertisement", price: 99, duration: 30 },
+  verified_monthly: { name: "Verified Badge Monthly", price: 15, duration: 30 },
 };
 
 export function useStartupSubscriptions(startupId: string) {
