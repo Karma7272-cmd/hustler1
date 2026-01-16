@@ -23,6 +23,9 @@ serve(async (req) => {
     // Create order using Razorpay API
     const auth = btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`);
     
+    // Ensure receipt is max 40 characters (Razorpay limit)
+    const shortReceipt = (receipt || `rcpt_${Date.now()}`).substring(0, 40);
+    
     const response = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
       headers: {
@@ -32,7 +35,7 @@ serve(async (req) => {
       body: JSON.stringify({
         amount: amount * 100, // Razorpay expects amount in paise
         currency: currency || "INR",
-        receipt: receipt || `rcpt_${Date.now()}`,
+        receipt: shortReceipt,
         notes: {
           ...notes,
           user_id: userId,
