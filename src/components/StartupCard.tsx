@@ -93,7 +93,10 @@ export function StartupCard({ startup, onClick, animationDelay }: StartupCardPro
             <h3 className="font-display font-semibold text-lg flex items-center gap-2">
               {startup.name}
               {startup.is_certified && (
-                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/20 text-primary text-xs font-semibold animate-pulse">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Verified
+                </span>
               )}
             </h3>
             <Badge className={getStageColor(startup.stage)}>
