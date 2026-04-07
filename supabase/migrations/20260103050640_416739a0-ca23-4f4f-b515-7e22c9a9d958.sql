@@ -1,4 +1,4 @@
--- Add logo_url column to startups table
+-- Add logo_url column t0 startups table
 ALTER TABLE public.startups
 ADD COLUMN logo_url text NULL;
 
